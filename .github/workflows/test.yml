@@ -1,0 +1,13 @@
+name: FIFO regression
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - run: make test
+      - run: yosys -p 'read_verilog -sv async_fifo.sv; synth -top async_fifo; check -assert'
