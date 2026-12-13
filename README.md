@@ -30,3 +30,18 @@ Run **make test** with Icarus Verilog. A sequence-number scoreboard checks 2,048
 ## Integration limits
 
 Assert both active-low resets together to flush the queue. Release each synchronously to its local clock and keep traffic quiescent during reset. Independent midstream reset is unsupported. Verify dual-port memory inference for the target. Preserve the synchronizers, constrain Gray bus skew and maximum datapath delay to the receiving first stages against the faster clock period, and review CDC paths after implementation. RTL simulation cannot establish metastability reliability.
+
+## Formal verification
+
+Run `make formal` with Yosys 0.52 and Berkeley ABC. Set ABC to the executable name if needed. [Harness](formal/check.sv) · [Proof commands](formal/prove.sh) · [Captured results](formal/results.txt)
+
+| Configuration | Method | Result |
+|---|---|---|
+| 2 × 1 bit | ABC PDR | Unbounded safety proof |
+| 4 × 1 bit | ABC PDR | Unbounded safety proof |
+| 4 × 1 bit | SAT witness at step 32 | Full reached, simultaneous read/write accepted, drained to empty |
+| 8 × 16 bits (default) | Yosys SAT | Safety checked through 16 global steps |
+
+The harness drives independent symbolic clock toggles. Both clocks can move together or stop indefinitely. Reset is asserted initially and released together before edges are enabled. A separate shift queue tracks every accepted word. Its occupancy must stay within capacity, full must block a write at capacity, empty must block a read at zero, and the registered read output must match the expected oldest word or hold its previous value. Conservative flags are allowed. PDR uses a two-state AIG after replacing undefined constants with zero. The witness is saved as build/cover.vcd.
+
+The unbounded proofs apply only to the two reduced configurations. A global step may contain no clock edge. These digital safety checks do not establish liveness, analog metastability behavior, reset skew tolerance or physical CDC timing.
