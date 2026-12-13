@@ -4,10 +4,11 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    container: debian:trixie
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - run: apt-get update && apt-get install -y make python3 git iverilog yosys=0.52-2
       - run: make test
-      - run: yosys -p 'read_verilog -sv async_fifo.sv; synth -top async_fifo; check -assert'
+      - run: yosys=0.52-2 -p 'read_verilog -sv async_fifo.sv; synth -top async_fifo; check -assert'
