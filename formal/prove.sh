@@ -1,10 +1,11 @@
 #!/bin/sh
 set -eu
 mkdir -p build
+if [ -z "${ABC:-}" ]; then ABC=$(command -v berkeley-abc || command -v yosys-abc); fi
 for a in 1 2; do
     prep="read_verilog -formal -sv async_fifo.sv formal/check.sv; chparam -set A $a check; prep -top check -flatten; memory_map; clk2fflogic; opt; techmap; opt"
     yosys -ql build/model-$a.log -p "$prep; delete -output w:reached; opt_clean; setundef -zero; aigmap; write_aiger -zinit build/fifo-$a.aig"
-    ${ABC:-berkeley-abc} -c "read_aiger build/fifo-$a.aig; pdr" >build/proof-$a.log
+    "$ABC" -c "read_aiger build/fifo-$a.aig; pdr" >build/proof-$a.log
     cat build/proof-$a.log
     grep -q 'Property proved' build/proof-$a.log
 done

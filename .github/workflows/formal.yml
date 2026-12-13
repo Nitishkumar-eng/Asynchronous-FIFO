@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: apt-get update && apt-get install -y make yosys berkeley-abc iverilog
+      - run: apt-get update && apt-get install -y make yosys iverilog
       - run: make test
       - run: make formal
       - uses: actions/upload-artifact@v4
