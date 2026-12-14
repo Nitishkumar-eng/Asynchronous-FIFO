@@ -2,6 +2,14 @@
 
 A dual-clock FIFO for passing ordered data between independent producer and consumer clocks. Defaults to eight 16-bit words. WIDTH must be positive and ADDR_BITS ≥ 1. Capacity is 2^ADDR_BITS.
 
+[Formal harness](formal/) · [Proof results](#formal-verification) · [CDC limits](#integration-limits) · [CI](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/actions) · [Releases](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/releases) · [MIT](LICENSE)
+
+| Verification | Details |
+|---|---|
+| [Run locally](#verification) | `make test formal` after setup |
+| Regression | 6,144 ordered transfers and unbounded safety proofs for depths 2 and 4 at one bit. |
+| Scope | The default 8 × 16 case is bounded to 16 global steps. Physical CDC checks remain separate. |
+
 ```mermaid
 flowchart LR
     W[Write pointer] -->|Address| M[Dual-port storage]
