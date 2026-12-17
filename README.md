@@ -1,10 +1,13 @@
-# Asynchronous FIFO
+# ![Asynchronous FIFO · 6,144 ordered transfers](docs/overview.svg)
 
-[![CI status](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/actions/workflows/test.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI status](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-087f70)](LICENSE)
+
+**[Which FIFO sizes have unbounded safety proofs?](formal/results.txt)**  
+[CDC assumptions](#integration-limits) · [Run locally](#verification) · [Engineering portfolio](https://github.com/Nitishkumar-eng)
 
 A dual-clock FIFO for passing ordered data between independent producer and consumer clocks. Defaults to eight 16-bit words. WIDTH must be positive and ADDR_BITS ≥ 1. Capacity is 2^ADDR_BITS.
 
-[Formal harness](formal/) · [Proof results](#formal-verification) · [CDC limits](#integration-limits) · [CI](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/actions) · [Releases](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/releases)
+[Formal harness](formal/) · [Proof results](#formal-verification) · [CDC limits](#integration-limits) · [Releases](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/releases)
 
 | Verification | Details |
 |---|---|
